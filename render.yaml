@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: footystats
+    runtime: docker
+    plan: free
+    envVars:
+      - key: FOOTBALL_DATA_KEY
+        sync: false      # вставишь свой бесплатный ключ в дашборде Render
+      - key: CACHE_DB
+        value: /tmp/footy_cache.sqlite
+    healthCheckPath: /health
